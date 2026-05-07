@@ -21,13 +21,17 @@ vim.keymap.set("n", "<Leader>rr", "<Cmd>restart<CR>", { silent = true, desc = "r
 -- terminal helpers
 local function find_term_buf()
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.bo[buf].buftype == "terminal" then return buf end
+    if vim.bo[buf].buftype == "terminal" then
+      return buf
+    end
   end
 end
 
 local function find_term_win(buf)
   for _, win in ipairs(vim.api.nvim_list_wins()) do
-    if vim.api.nvim_win_get_buf(win) == buf then return win end
+    if vim.api.nvim_win_get_buf(win) == buf then
+      return win
+    end
   end
 end
 
@@ -36,7 +40,11 @@ vim.keymap.set({ "n", "t" }, "<C-_>", function()
   local buf = find_term_buf()
   if buf then
     local win = find_term_win(buf)
-    if win then vim.api.nvim_win_close(win, true) else vim.cmd("botright 12split | buffer " .. buf) end
+    if win then
+      vim.api.nvim_win_close(win, true)
+    else
+      vim.cmd("botright 12split | buffer " .. buf)
+    end
   else
     vim.cmd("botright 12split | terminal")
   end
@@ -44,15 +52,38 @@ end, { silent = true, desc = "toggle bottom terminal" })
 
 -- Ctrl+Shift+/  → toggle full-screen terminal
 -- 多数终端 Ctrl+/ 和 Ctrl+Shift+/ 发相同键码，若无效可用 <Leader>tf 代替
-vim.keymap.set({ "n", "t" }, "<C-S-_>", function()
+vim.keymap.set({ "n", "t" }, "<Leader>tt", function()
   local buf = find_term_buf()
   if buf then
     local win = find_term_win(buf)
-    if win then vim.api.nvim_win_close(win, true) else vim.cmd("tabnew | buffer " .. buf) end
+    if win then
+      vim.api.nvim_win_close(win, true)
+    else
+      vim.cmd("tabnew | buffer " .. buf)
+    end
   else
     vim.cmd("tabnew | terminal")
   end
 end, { silent = true, desc = "toggle fullscreen terminal" })
 
--- fallback: <Leader>tf 永远可用
-vim.keymap.set("n", "<Leader>tf", "<Cmd>tabnew | terminal<CR>", { silent = true, desc = "new tab terminal" })
+vim.keymap.set({ "n", "t" }, "<Leader>tn", "<Cmd>tabnew | terminal<CR>", { desc = "new tab terminal" })
+
+-- terminal mode: Ctrl+h/l to switch tabs without <C-\><C-n>
+vim.keymap.set("n", "<C-h>", "gT", { desc = "previous tab" })
+vim.keymap.set("n", "<C-l>", "gt", { desc = "next tab" })
+
+-- terminal mode: double Esc to exit
+local esc_timer = nil
+vim.keymap.set("t", "<Esc>", function()
+  if esc_timer then
+    esc_timer:close()
+    esc_timer = nil
+    vim.cmd("stopinsert") -- exit terminal mode
+  else
+    esc_timer = vim.uv.new_timer()
+    esc_timer:start(300, 0, function()
+      esc_timer:close()
+      esc_timer = nil
+    end)
+  end
+end, { desc = "double Esc → exit terminal mode" })
