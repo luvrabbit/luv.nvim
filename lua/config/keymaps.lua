@@ -1,5 +1,5 @@
 -- esc 映射
-vim.keymap.set({ "i", "c", "v" }, "jk", "<Esc>", { desc = "Escape insert mode" })
+vim.keymap.set({ "i", "c" }, "jk", "<Esc>", { desc = "Escape insert mode" })
 
 -- leader key 空格
 vim.g.mapleader = " "
@@ -13,4 +13,46 @@ vim.keymap.set({ "n", "i" }, "<C-r>", "<Cmd>redo<CR>", { silent = true })
 vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>w<CR>", { silent = true })
 
 -- buffer
-vim.keymap.set({"n"}, "<Leader>bb", "<C-6>", { silent = true }, { desc = "jump last buffer" })
+vim.keymap.set({ "n" }, "<Leader>bb", "<C-6>", { silent = true }, { desc = "jump last buffer" })
+
+-- restart neovim (0.12+)
+vim.keymap.set("n", "<Leader>rr", "<Cmd>restart<CR>", { silent = true, desc = "restart Neovim" })
+
+-- terminal helpers
+local function find_term_buf()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.bo[buf].buftype == "terminal" then return buf end
+  end
+end
+
+local function find_term_win(buf)
+  for _, win in ipairs(vim.api.nvim_list_wins()) do
+    if vim.api.nvim_win_get_buf(win) == buf then return win end
+  end
+end
+
+-- Ctrl+/  → toggle bottom terminal
+vim.keymap.set({ "n", "t" }, "<C-_>", function()
+  local buf = find_term_buf()
+  if buf then
+    local win = find_term_win(buf)
+    if win then vim.api.nvim_win_close(win, true) else vim.cmd("botright 12split | buffer " .. buf) end
+  else
+    vim.cmd("botright 12split | terminal")
+  end
+end, { silent = true, desc = "toggle bottom terminal" })
+
+-- Ctrl+Shift+/  → toggle full-screen terminal
+-- 多数终端 Ctrl+/ 和 Ctrl+Shift+/ 发相同键码，若无效可用 <Leader>tf 代替
+vim.keymap.set({ "n", "t" }, "<C-S-_>", function()
+  local buf = find_term_buf()
+  if buf then
+    local win = find_term_win(buf)
+    if win then vim.api.nvim_win_close(win, true) else vim.cmd("tabnew | buffer " .. buf) end
+  else
+    vim.cmd("tabnew | terminal")
+  end
+end, { silent = true, desc = "toggle fullscreen terminal" })
+
+-- fallback: <Leader>tf 永远可用
+vim.keymap.set("n", "<Leader>tf", "<Cmd>tabnew | terminal<CR>", { silent = true, desc = "new tab terminal" })
