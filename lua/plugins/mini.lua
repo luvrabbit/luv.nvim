@@ -15,6 +15,7 @@ require("mini.statusline").setup()
 require("mini.cursorword").setup()
 require("mini.diff").setup()
 require("mini.cmdline").setup()
+require("mini.pick").setup()
 require("mini.indentscope").setup({
   symbol = "┃",
 })

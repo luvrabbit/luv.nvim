@@ -15,6 +15,9 @@ vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>w<CR>", { silent = true })
 -- buffer
 vim.keymap.set({ "n" }, "<Leader>bb", "<C-6>", { silent = true }, { desc = "jump last buffer" })
 
+-- lsp diagnostic float
+vim.keymap.set("n", "gl", vim.diagnostic.open_float, { desc = "show line diagnostics" })
+
 -- restart neovim (0.12+)
 vim.keymap.set("n", "<Leader>rr", "<Cmd>restart<CR>", { silent = true, desc = "restart Neovim" })
 
@@ -52,7 +55,7 @@ end, { silent = true, desc = "toggle bottom terminal" })
 
 -- Ctrl+Shift+/  → toggle full-screen terminal
 -- 多数终端 Ctrl+/ 和 Ctrl+Shift+/ 发相同键码，若无效可用 <Leader>tf 代替
-vim.keymap.set({ "n", "t" }, "<Leader>tt", function()
+vim.keymap.set({ "n" }, "<Leader>tt", function()
   local buf = find_term_buf()
   if buf then
     local win = find_term_win(buf)
