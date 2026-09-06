@@ -12,7 +12,7 @@ vim.opt.colorcolumn = "80" -- 一行代码不超过80
 vim.opt.splitbelow = true -- open new vertical split bottom
 vim.opt.splitright = true -- open new horizontal splits right
 -- vim.opt.termguicolors = true        -- enable 24-bit RGB color in the TUI
-vim.opt.cmdheight = 2 -- 命令行高度2行，可以看到更多历史消息
+vim.opt.cmdheight = 1 -- 命令行高度2行，可以看到更多历史消息
 vim.opt.showmode = false -- we are experienced, wo don't need the "-- INSERT --" mode hint
 vim.opt.scrolloff = 8 -- 光标上下至少保留8
 

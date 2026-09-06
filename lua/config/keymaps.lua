@@ -13,7 +13,7 @@ vim.keymap.set({ "n", "i" }, "<C-r>", "<Cmd>redo<CR>", { silent = true })
 vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>w<CR>", { silent = true })
 
 -- buffer
-vim.keymap.set({ "n" }, "<Leader>bb", "<C-6>", { silent = true }, { desc = "jump last buffer" })
+vim.keymap.set({ "n" }, "<Leader>bb", "<C-6>", { silent = true, desc = "jump last buffer" })
 
 -- lsp diagnostic float
 vim.keymap.set("n", "gl", vim.diagnostic.open_float, { desc = "show line diagnostics" })
@@ -72,8 +72,8 @@ end, { silent = true, desc = "toggle fullscreen terminal" })
 vim.keymap.set({ "n", "t" }, "<Leader>tn", "<Cmd>tabnew | terminal<CR>", { desc = "new tab terminal" })
 
 -- terminal mode: Ctrl+h/l to switch tabs without <C-\><C-n>
-vim.keymap.set("n", "<C-h>", "gT", { desc = "previous tab" })
-vim.keymap.set("n", "<C-l>", "gt", { desc = "next tab" })
+vim.keymap.set({ "n", "t" }, "<C-h>", "<Cmd>tabprevious<CR>", { desc = "previous tab" })
+vim.keymap.set({ "n", "t" }, "<C-l>", "<Cmd>tabnext<CR>", { desc = "next tab" })
 
 -- terminal mode: double Esc to exit
 local esc_timer = nil
